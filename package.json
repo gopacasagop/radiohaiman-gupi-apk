@@ -1,0 +1,13 @@
+{
+  "name": "studio-radio-gupi",
+  "version": "1.0.0",
+  "description": "Studio Radio Live & Concurs Gupi Android APK",
+  "scripts": {
+    "build": "echo 'Ready'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  }
+}

@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Studio Radio — Live & Concurs Gupi</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131b33;
+      --panel-2: #192444;
+      --border: #283866;
+      --text: #eef2ff;
+      --muted: #9fb0d8;
+      --accent: #3b82f6;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --purple: #a855f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      min-height: 100%;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    button {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      touch-action: manipulation;
+      transition: transform 0.06s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    button.success {
+      background: var(--accent-2);
+      border-color: var(--accent-2);
+      color: #06210f;
+    }
+
+    button.warn {
+      background: var(--warn);
+      border-color: var(--warn);
+      color: #1f1300;
+    }
+
+    button.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    button.active-mode {
+      outline: 2px solid #93c5fd;
+      background: #1d4ed8;
+      color: #fff;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="search"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0d1428;
+      font-size: 0.92rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 36px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 16, 32, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .decks-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 760px) {
+      .decks-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .decks-grid .deck-card.jingle-deck {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (min-width: 1180px) {
+      .decks-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .decks-grid .deck-card.jingle-deck {
+        grid-column: auto;
+      }
+    }
+
+    .deck-card {
+      background: var(--panel);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .deck-card.ending-soon {
+      border-color: var(--danger);
+      animation: pulseRed 0.65s infinite alternate;
+    }
+
+    @keyframes pulseRed {
+      from {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.2);
+        background: #1b1124;
+      }
+      to {
+        box-shadow: 0 0 22px 4px rgba(239, 68, 68, 0.7);
+        background: #380d16;
+      }
+    }
+
+    .deck-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .deck-title {
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .track-name {
+      background: #0b1122;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-row > button {
+      flex: 1 1 auto;
+    }
+
+    .slider-box {
+      background: #0d1428;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .playlists-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 960px) {
+      .playlists-grid {
+        grid-template-columns: 1.35fr 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel.drag-over {
+      border-color: var(--accent-2);
+      background: #102433;
+    }
+
+    .track-list {
+      max-height: 330px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 4px;
+    }
+
+    .track-item {
+      background: #0d1428;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .track-meta {
+      min-width: 160px;
+      flex: 1;
+    }
+
+    .track-meta strong {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .track-meta small {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 8px;
+      text-align: left;
+    }
+
+    th {
+      color: var(--muted);
+      background: #0d1428;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: #0d1428;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-val {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #60a5fa;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 820px) {
+      .two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .badge-ok { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    .badge-warn { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    .badge-info { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>🎙️ Studio Radio — Live & Concurs Gupi</h1>
+      <span id="save-status" class="pill">Auto-Save 250ms: Activ</span>
+      <span id="wakelock-status" class="pill">Ecran: Standard</span>
+    </div>
+    <div class="top-actions">
+      <button id="btn-save-html" class="success">💾 Salvează Aplicația (.html)</button>
+      <button id="btn-export-json">⬇ Export JSON</button>
+      <label class="pill" style="cursor:pointer; padding:10px 12px; color:#fff;">
+        ⬆ Import JSON
+        <input type="file" id="input-import-json" accept=".json,application/json" hidden />
+      </label>
+      <button id="btn-new-round" class="warn">🔄 Rundă Nouă</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- PLAYERELE: PLAYER 1, PLAYER 2 (AUTO-MIX) SI PLAYER 4 (JINGLES AUTOMAT) -->
+    <section class="decks-grid">
+      <!-- PLAYER 1 -->
+      <article id="card-p1" class="deck-card">
+        <div class="deck-header">
+          <span class="deck-title">🎵 Player 1 — Deck Muzică</span>
+          <span id="p1-state" class="pill">Oprit</span>
+        </div>
+        <div id="p1-title" class="track-name">Nicio piesă încărcată</div>
+        <input type="range" id="p1-seek" min="0" max="100" value="0" step="0.1" />
+        <div class="time-row">
+          <span id="p1-cur">00:00</span>
+          <span id="p1-rem">Rămase: 00:00</span>
+          <span id="p1-dur">00:00</span>
+        </div>
+        <div class="btn-row">
+          <button id="p1-play" class="primary">▶ Play</button>
+          <button id="p1-pause">⏸ Pauză</button>
+          <button id="p1-stop" class="danger">⏹ Stop</button>
+          <button id="p1-next">⏭ Next</button>
+        </div>
+        <div class="btn-row">
+          <button id="p1-rep1">🔂 Repetă 1</button>
+          <button id="p1-repall" class="active-mode">🔁 Repetă Tot</button>
+          <button id="p1-shuffle" class="active-mode">🔀 Shuffle</button>
+          <button id="p1-test15" class="pill" style="min-height:36px;">🚨 Test 15s</button>
+        </div>
+        <div class="slider-box">
+          <div class="slider-label">
+            <span>Volum & Normalizare / Gain Piesă</span>
+            <span id="p1-gain-val">100%</span>
+          </div>
+          <input type="range" id="p1-gain" min="0" max="150" value="100" />
+        </div>
+      </article>
+
+      <!-- PLAYER 2 (AUTO-MIX + CROSSFADER 3..15s) -->
+      <article id="card-p2" class="deck-card">
+        <div class="deck-header">
+          <span class="deck-title">🎛️ Player 2 — Auto-Mix & Crossfader</span>
+          <span id="p2-state" class="pill">Standby</span>
+        </div>
+        <div id="p2-title" class="track-name">Nicio piesă încărcată</div>
+        <input type="range" id="p2-seek" min="0" max="100" value="0" step="0.1" />
+        <div class="time-row">
+          <span id="p2-cur">00:00</span>
+          <span id="p2-rem">Rămase: 00:00</span>
+          <span id="p2-dur">00:00</span>
+        </div>
+        <div class="btn-row">
+          <button id="p2-play" class="primary">▶ Play</button>
+          <button id="p2-pause">⏸ Pauză</button>
+          <button id="p2-stop" class="danger">⏹ Stop</button>
+          <button id="p2-mixnow" class="warn">⚡ Mixează Acum</button>
+        </div>
+        <div class="btn-row">
+          <button id="p2-rep1">🔂 Repetă 1</button>
+          <button id="p2-repall" class="active-mode">🔁 Repetă Tot</button>
+          <button id="p2-shuffle" class="active-mode">🔀 Shuffle</button>
+        </div>
+        <div class="slider-box">
+          <div class="slider-label">
+            <span>Timp Suprapunere Auto-Mix (din 3 în 3s, max 15s):</span>
+            <strong><span id="p2-overlap-val">6</span>s</strong>
+          </div>
+          <select id="p2-overlap">
+            <option value="3">3 secunde</option>
+            <option value="6" selected>6 secunde</option>
+            <option value="9">9 secunde</option>
+            <option value="12">12 secunde</option>
+            <option value="15">15 secunde</option>
+          </select>
+        </div>
+        <div class="slider-box">
+          <div class="slider-label">
+            <span>Crossfader Manual (Deck A ◄──► Deck B)</span>
+            <span id="p2-xfade-val">0%</span>
+          </div>
+          <input type="range" id="p2-xfade" min="-100" max="100" value="0" />
+        </div>
+        <div class="slider-box">
+          <div class="slider-label">
+            <span>Volum & Normalizare / Gain Piesă</span>
+            <span id="p2-gain-val">100%</span>
+          </div>
+          <input type="range" id="p2-gain" min="0" max="150" value="100" />
+        </div>
+      </article>
+
+      <!-- PLAYER 4 (JINGLES AUTOMAT + AUTO-DUCKING) -->
+      <article id="card-p4" class="deck-card jingle-deck">
+        <div class="deck-header">
+          <span class="deck-title">📢 Player 4 — Jingles Automat</span>
+          <span id="p4-timer-badge" class="pill">Următorul în: --:--</span>
+        </div>
+        <div id="p4-title" class="track-name">Niciun jingle încărcat</div>
+        <div class="time-row">
+          <span id="p4-cur">00:00</span>
+          <span id="p4-mode-info">🔁 Repetă Tot • 🔀 Shuffle (Activ)</span>
+          <span id="p4-dur">00:00</span>
+        </div>
+        <div class="btn-row">
+          <button id="p4-start-auto" class="success">▶ Pornește Automat</button>
+          <button id="p4-trigger-now" class="primary">⚡ Redă Jingle Acum</button>
+          <button id="p4-stop" class="danger">⏹ Stop</button>
+        </div>
+        <div class="slider-box">
+          <div class="slider-label">
+            <span>Interval Pornire Automată Jingle (2 — 20 min):</span>
+          </div>
+          <select id="p4-interval">
+            <option value="0">Oprit (Manual)</option>
+            <option value="2" selected>La fiecare 2 minute</option>
+            <option value="4">La fiecare 4 minute</option>
+            <option value="6">La fiecare 6 minute</option>
+            <option value="8">La fiecare 8 minute</option>
+            <option value="10">La fiecare 10 minute</option>
+            <option value="12">La fiecare 12 minute</option>
+            <option value="14">La fiecare 14 minute</option>
+            <option value="16">La fiecare 16 minute</option>
+            <option value="18">La fiecare 18 minute</option>
+            <option value="20">La fiecare 20 minute</option>
+          </select>
+        </div>
+        <div class="slider-box">
+          <div class="slider-label">
+            <span>Auto-Ducking Muzică (P1 & P2 pe durata Jingle-ului):</span>
+            <span id="p4-duck-val">25%</span>
+          </div>
+          <input type="range" id="p4-duck" min="0" max="70" value="25" />
+        </div>
+        <div class="slider-box">
+          <div class="slider-label">
+            <span>Volum & Gain Jingle</span>
+            <span id="p4-gain-val">110%</span>
+          </div>
+          <input type="range" id="p4-gain" min="0" max="150" value="110" />
+        </div>
+      </article>
+    </section>
+
+    <!-- PLAYLISTURI SEPARATE: MUZICA (P1 & P2) VS JINGLE-URI (P4) -->
+    <section class="playlists-grid">
+      <!-- PLAYLIST MUZICA -->
+      <div id="music-dropzone" class="panel">
+        <div class="deck-header">
+          <h2 style="margin:0; font-size:1.05rem;">🎶 Playlist Muzică (Player 1 & Player 2)</h2>
+          <span id="music-count" class="pill">0 piese</span>
+        </div>
+        <div class="btn-row">
+          <label class="pill" style="cursor:pointer; text-align:center; color:#fff; background:#1d4ed8;">
+            ➕ Multiple Fișiere (Android/PC)
+            <input type="file" id="music-files-input" accept="audio/*,.mp3,.wav,.ogg,.flac,.m4a,.aac,.opus,.webm" multiple hidden />
+          </label>
+          <label class="pill" style="cursor:pointer; text-align:center; color:#fff;">
+            📁 Încarcă Dosar
+            <input type="file" id="music-folder-input" accept="audio/*" webkitdirectory directory multiple hidden />
+          </label>
+          <button id="btn-demo-music" class="pill" style="min-height:38px;">🎧 + Piese Demo</button>
+        </div>
+        <div class="two-col">
+          <input type="text" id="quick-music-title" placeholder="Titlu piesă rapidă (ex. Petrecere Hit)..." />
+          <div style="display:flex; gap:6px;">
+            <input type="number" id="quick-music-sec" value="35" min="16" max="300" title="Durată în secunde" />
+            <button id="btn-add-quick-music" class="primary">+ Adaugă</button>
+          </div>
+        </div>
+        <div id="music-playlist" class="track-list"></div>
+      </div>
+
+      <!-- PLAYLIST JINGLE-URI -->
+      <div id="jingle-dropzone" class="panel">
+        <div class="deck-header">
+          <h2 style="margin:0; font-size:1.05rem;">📣 Playlist Jingle-uri Radio (Player 4)</h2>
+          <span id="jingle-count" class="pill">0 jingle-uri</span>
+        </div>
+        <div class="btn-row">
+          <label class="pill" style="cursor:pointer; text-align:center; color:#fff; background:#7e22ce;">
+            ➕ Multiple Jingle-uri (Android/PC)
+            <input type="file" id="jingle-files-input" accept="audio/*,.mp3,.wav,.ogg,.flac,.m4a,.aac,.opus,.webm" multiple hidden />
+          </label>
+          <label class="pill" style="cursor:pointer; text-align:center; color:#fff;">
+            📁 Încarcă Dosar Jingle
+            <input type="file" id="jingle-folder-input" accept="audio/*" webkitdirectory directory multiple hidden />
+          </label>
+          <button id="btn-demo-jingles" class="pill" style="min-height:38px;">📣 + Jingle Demo</button>
+        </div>
+        <div class="two-col">
+          <input type="text" id="quick-jingle-title" placeholder="Nume jingle (ex. Radio Haimana ID)..." />
+          <button id="btn-add-quick-jingle" class="primary">+ Adaugă Jingle</button>
+        </div>
+        <div id="jingle-playlist" class="track-list"></div>
+      </div>
+    </section>
+
+    <!-- TABURI: ARHIVA CASTIGATORI, PREFERINTE MUZICALE, CRITERII, LIVE SYNC & STATISTICI -->
+    <section class="panel">
+      <div class="tabs-bar">
+        <button class="tab-btn active-mode" data-tab="tab-winners">🏆 Arhivă Câștigători</button>
+        <button class="tab-btn" data-tab="tab-music-prefs">🎶 Preferințe Muzicale</button>
+        <button class="tab-btn" data-tab="tab-criteria">🎯 Criterii Concurs</button>
+        <button class="tab-btn" data-tab="tab-live-sync">🔄 Sincronizare Live</button>
+        <button class="tab-btn" data-tab="tab-stats">📊 Statistici Emisiune</button>
+      </div>
+
+      <!-- TAB 1: ARHIVA CASTIGATORI -->
+      <div id="tab-winners" class="tab-content active">
+        <div class="two-col">
+          <input type="search" id="winners-search" placeholder="Caută după nume, premiu, zi, dată (ex. 04.12.2026)..." />
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <select id="winners-status" style="flex:1; min-width:140px;">
+              <option value="ALL">Toate statusurile</option>
+              <option value="Revendicat">Revendicat</option>
+              <option value="Expirat">Expirat</option>
+            </select>
+            <button id="btn-exp-csv">CSV</button>
+            <button id="btn-exp-xls">Excel</button>
+            <button id="btn-exp-txt">TXT</button>
+          </div>
+        </div>
+        <div class="btn-row">
+          <input type="text" id="win-name" placeholder="Nume câștigător" />
+          <input type="text" id="win-prize" placeholder="Premiu" />
+          <select id="win-list">
+            <option value="Lista 1">Lista 1</option>
+            <option value="Lista 2">Lista 2</option>
+          </select>
+          <input type="number" id="win-gupi" placeholder="Gupi" value="15" min="0" />
+          <select id="win-status">
+            <option value="Revendicat">Revendicat</option>
+            <option value="Expirat">Expirat</option>
+          </select>
+          <button id="btn-add-winner" class="success">+ Înregistrează Câștigător</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Câștigător</th>
+                <th>Premiu</th>
+                <th>Listă</th>
+                <th>Gupi</th>
+                <th>Status</th>
+                <th>Zi & Dată</th>
+                <th>Oră</th>
+              </tr>
+            </thead>
+            <tbody id="winners-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: PREFERINTE MUZICALE -->
+      <div id="tab-music-prefs" class="tab-content">
+        <div class="two-col">
+          <div>
+            <label class="slider-label"><span>Sincronizează Lista Live (format: Nume | Gupi | Melodie)</span></label>
+            <textarea id="live-list-text" rows="4" placeholder="Andrei | 25 | Petrecere Românească&#10;Maria | 12 | Manele Hit 2026"></textarea>
+            <div style="display:flex; gap:6px; margin-top:6px;">
+              <select id="live-list-source">
+                <option value="Lista 1">Lista 1</option>
+                <option value="Lista 2">Lista 2</option>
+              </select>
+              <button id="btn-parse-list" class="primary">Extrage Melodiile (parts[2])</button>
+            </div>
+          </div>
+          <div>
+            <label class="slider-label"><span>Adaugă Cerere / Preferință Manuală</span></label>
+            <input type="text" id="req-name" placeholder="Nume ascultător" style="margin-bottom:6px;" />
+            <input type="text" id="req-song" placeholder="Melodia cerută" style="margin-bottom:6px;" />
+            <div style="display:flex; gap:6px;">
+              <input type="number" id="req-gupi" placeholder="Gupi" value="10" min="0" />
+              <button id="btn-add-req" class="success">+ Adaugă</button>
+            </div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <select id="music-filter">
+            <option value="ALL">Toate cererile</option>
+            <option value="UNPLAYED">Neredate</option>
+            <option value="PLAYED">Redate</option>
+          </select>
+          <button id="btn-exp-music-txt">📄 Export Cereri (.txt)</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Melodie</th>
+                <th>Ascultător / Gupi / Listă</th>
+                <th>Dată & Oră</th>
+                <th>Status</th>
+                <th>Acțiune Player</th>
+              </tr>
+            </thead>
+            <tbody id="music-req-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: CRITERII CONCURS -->
+      <div id="tab-criteria" class="tab-content">
+        <div class="btn-row">
+          <input type="number" id="crit-min-gupi" placeholder="Minim Gupi" value="10" min="0" />
+          <select id="crit-sub">
+            <option value="ANY">Abonat: Oricare</option>
+            <option value="YES">Abonat: Da</option>
+            <option value="NO">Abonat: Nu</option>
+          </select>
+          <input type="text" id="crit-label" placeholder="Etichetă criteriu (ex. Minim 10 Gupi + Abonat = Da)" />
+          <button id="btn-add-criteria" class="primary">+ Adaugă Criteriu</button>
+        </div>
+        <div id="criteria-list" class="track-list"></div>
+        <div class="panel" style="background:#0d1428;">
+          <strong>Evaluare Participanți pe Criteriile Active (format: Nume | Gupi | Melodie | Abonat=Da/Nu)</strong>
+          <textarea id="participants-eval-input" rows="3" placeholder="Ion | 18 | Hit 1 | Da&#10;Elena | 5 | Hit 2 | Da&#10;Radu | 15 | Hit 3 | Nu"></textarea>
+          <button id="btn-eval-participants" class="success">Filtrează Participanții Eligibili</button>
+          <div id="eligible-output" class="track-name">Nicio evaluare rulată încă.</div>
+        </div>
+      </div>
+
+      <!-- TAB 4: SINCRONIZARE LIVE -->
+      <div id="tab-live-sync" class="tab-content">
+        <div class="two-col">
+          <input type="text" id="live-sync-url" placeholder="URL feed live (opțional, ex. https://exemplu.ro/live.txt)" />
+          <select id="live-sync-interval">
+            <option value="0">Auto-Sync Oprit</option>
+            <option value="30000" selected>La fiecare 30 secunde</option>
+            <option value="60000">La fiecare 1 minut</option>
+            <option value="86400000">La fiecare 24 ore</option>
+          </select>
+        </div>
+        <div class="btn-row">
+          <button id="btn-sync-now" class="primary">🔄 Sincronizează Acum</button>
+          <span id="last-sync-label" class="pill">Ultima sincronizare: Niciodată</span>
+        </div>
+      </div>
+
+      <!-- TAB 5: STATISTICI EMISIUNE -->
+      <div id="tab-stats" class="tab-content">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="slider-label"><span>Piese Redate</span></div>
+            <div id="stat-songs" class="stat-val">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="slider-label"><span>Total Gupi Strânși</span></div>
+            <div id="stat-gupi" class="stat-val">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="slider-label"><span>Premii Acordate</span></div>
+            <div id="stat-prizes" class="stat-val">0</div>
+          </div>
+        </div>
+        <div class="panel" style="background:#0d1428;">
+          <strong>Top Ascultători după Cereri Muzicale</strong>
+          <div id="top-listeners-list" class="track-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const DB_NAME = "StudioRadioGupiDB";
+    const STORE_NAME = "state_store";
+    const STATE_KEY = "main_state";
+
+    const defaultState = {
+      musicTracks: [],
+      jingleTracks: [],
+      p1: { index: -1, repeat1: false, repeatAll: true, shuffle: true, gain: 1.0 },
+      p2: { index: -1, repeat1: false, repeatAll: true, shuffle: true, overlapSec: 6, crossfade: 0, gain: 1.0 },
+      p4: { intervalMin: 2, duckLevel: 0.25, gain: 1.1, autoActive: false, nextRunAt: 0 },
+      winnersArchive: [],
+      musicRequestsArchive: [],
+      criteriaList: [
+        { id: "c1", minGupi: 10, sub: "YES", label: "Minim 10 Gupi + Abonat = Da", active: true }
+      ],
+      liveSync: { url: "", intervalMs: 30000, lastSync: "Niciodată" },
+      stats: { songsPlayed: 0, gupiCollected: 0, prizesAwarded: 0 }
+    };
+
+    let state = structuredClone(defaultState);
+    let dbInstance = null;
+    let wakeLockSentinel = null;
+
+    // Web Audio Engine real (Player 1, Player 2 Deck A/B Auto-Mix, Player 4 Jingle + Auto-Ducking)
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        audioCtx = new AudioCtx();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      requestWakeLock();
+      return audioCtx;
+    }
+
+    async function requestWakeLock() {
+      try {
+        if ("wakeLock" in navigator && !wakeLockSentinel) {
+          wakeLockSentinel = await navigator.wakeLock.request("screen");
+          document.getElementById("wakelock-status").textContent = "Ecran: Activ (WakeLock)";
+          wakeLockSentinel.addEventListener("release", () => {
+            wakeLockSentinel = null;
+            document.getElementById("wakelock-status").textContent = "Ecran: Standard";
+          });
+        }
+      } catch (_) {}
+    }
+
+    document.addEventListener("pointerdown", () => {
+      ensureAudioContext();
+    }, { passive: true });
+
+    // Creare canal audio Web Audio cu GainNode individual
+    function createChannel() {
+      const audio = new Audio();
+      audio.crossOrigin = "anonymous";
+      audio.preload = "auto";
+      return { audio, sourceNode: null, gainNode: null, track: null, isDemoTone: false, demoTimer: null, demoElapsed: 0 };
+    }
+
+    const p1Ch = createChannel();
+    const p2DeckA = createChannel();
+    const p2DeckB = createChannel();
+    let p2ActiveKey = "A";
+    const p4Ch = createChannel();
+    let p2MixingInProgress = false;
+    let p4DuckingActive = false;
+
+    function attachWebAudioGain(ch) {
+      const ctx = ensureAudioContext();
+      if (!ch.sourceNode) {
+        try {
+          ch.sourceNode = ctx.createMediaElementSource(ch.audio);
+          ch.gainNode = ctx.createGain();
+          ch.sourceNode.connect(ch.gainNode);
+          ch.gainNode.connect(ctx.destination);
+        } catch (_) {}
+      }
+    }
+
+    function getDuckMultiplier() {
+      return p4DuckingActive ? Number(state.p4.duckLevel ?? 0.25) : 1.0;
+    }
+
+    function applyP1Gain(customMult = 1.0) {
+      const val = Number(state.p1.gain ?? 1.0) * getDuckMultiplier() * customMult;
+      if (p1Ch.gainNode && audioCtx) {
+        p1Ch.gainNode.gain.setTargetAtTime(Math.max(0, val), audioCtx.currentTime, 0.04);
+      } else {
+        p1Ch.audio.volume = Math.min(1, Math.max(0, val));
+      }
+    }
+
+    function getCrossfadeWeights(xfadeVal) {
+      // xfadeVal de la -100 (100% A) la +100 (100% B)
+      const norm = (Number(xfadeVal) + 100) / 200; // 0..1
+      const gainA = Math.cos(norm * Math.PI * 0.5);
+      const gainB = Math.sin(norm * Math.PI * 0.5);
+      return { gainA, gainB };
+    }
+
+    function applyP2Gains(extraA = 1.0, extraB = 1.0) {
+      const { gainA, gainB } = getCrossfadeWeights(state.p2.crossfade);
+      const base = Number(state.p2.gain ?? 1.0) * getDuckMultiplier();
+      const vA = Math.max(0, base * gainA * extraA);
+      const vB = Math.max(0, base * gainB * extraB);
+
+      if (p2DeckA.gainNode && audioCtx) {
+        p2DeckA.gainNode.gain.setTargetAtTime(vA, audioCtx.currentTime, 0.04);
+      } else {
+        p2DeckA.audio.volume = Math.min(1, vA);
+      }
+
+      if (p2DeckB.gainNode && audioCtx) {
+        p2DeckB.gainNode.gain.setTargetAtTime(vB, audioCtx.currentTime, 0.04);
+      } else {
+        p2DeckB.audio.volume = Math.min(1, vB);
+      }
+    }
+
+    function applyP4Gain() {
+      const val = Number(state.p4.gain ?? 1.1);
+      if (p4Ch.gainNode && audioCtx) {
+        p4Ch.gainNode.gain.setTargetAtTime(Math.max(0, val), audioCtx.currentTime, 0.04);
+      } else {
+        p4Ch.audio.volume = Math.min(1, Math.max(0, val));
+      }
+    }
+
+    // IndexedDB + localStorage + Debounced Auto-Save (250ms)
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        if (dbInstance) return resolve(dbInstance);
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        req.onsuccess = (e) => {
+          dbInstance = e.target.result;
+          resolve(dbInstance);
+        };
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function serializeSafeState() {
+      const clone = structuredClone(state);
+      clone.musicTracks = (clone.musicTracks || []).map((t) => ({
+        id: t.id,
+        title: t.title,
+        folder: t.folder || "Local",
+        duration: t.duration || 30,
+        isDemo: Boolean(t.isDemo),
+        url: t.isDemo ? t.url : ""
+      }));
+      clone.jingleTracks = (clone.jingleTracks || []).map((t) => ({
+        id: t.id,
+        title: t.title,
+        folder: t.folder || "Jingles",
+        duration: t.duration || 5,
+        isDemo: Boolean(t.isDemo),
+        url: t.isDemo ? t.url : ""
+      }));
+      return clone;
+    }
+
+    async function saveNow() {
+      const safe = serializeSafeState();
+      try {
+        localStorage.setItem(DB_NAME + "_ls", JSON.stringify(safe));
+      } catch (_) {}
+      try {
+        const db = await openDB();
+        await new Promise((res, rej) => {
+          const tx = db.transaction(STORE_NAME, "readwrite");
+          const putReq = tx.objectStore(STORE_NAME).put(safe, STATE_KEY);
+          putReq.onsuccess = () => res();
+          putReq.onerror = () => rej(putReq.error);
+        });
+        document.getElementById("save-status").textContent = "Auto-Save: Salvat ✓";
+      } catch (_) {
+        document.getElementById("save-status").textContent = "Auto-Save: LocalStorage ✓";
+      }
+    }
+
+    let saveTimer = null;
+    function scheduleAutoSave() {
+      document.getElementById("save-status").textContent = "Auto-Save: Se salvează...";
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        saveNow();
+      }, 250);
+    }
+
+    document.addEventListener("input", scheduleAutoSave);
+    document.addEventListener("change", scheduleAutoSave);
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("button")) scheduleAutoSave();
+    });
+    window.addEventListener("beforeunload", () => {
+      saveNow();
+    });
+
+    async function loadSavedState() {
+      let loaded = null;
+      try {
+        const db = await openDB();
+        loaded = await new Promise((res) => {
+          const tx = db.transaction(STORE_NAME, "readonly");
+          const r = tx.objectStore(STORE_NAME).get(STATE_KEY);
+          r.onsuccess = () => res(r.result || null);
+          r.onerror = () => res(null);
+        });
+      } catch (_) {}
+
+      if (!loaded) {
+        try {
+          const raw = localStorage.getItem(DB_NAME + "_ls");
+          if (raw) loaded = JSON.parse(raw);
+        } catch (_) {}
+      }
+
+      if (loaded) {
+        state = {
+          ...structuredClone(defaultState),
+          ...loaded,
+          p1: { ...structuredClone(defaultState.p1), ...(loaded.p1 || {}) },
+          p2: { ...structuredClone(defaultState.p2), ...(loaded.p2 || {}) },
+          p4: { ...structuredClone(defaultState.p4), ...(loaded.p4 || {}) },
+          liveSync: { ...structuredClone(defaultState.liveSync), ...(loaded.liveSync || {}) },
+          stats: { ...structuredClone(defaultState.stats), ...(loaded.stats || {}) }
+        };
+      }
+    }
+
+    // Generare WAV sintetic demo (funcționează 100% offline fără fișiere externe)
+    function createToneWavUrl(freqA, freqB, durationSec) {
+      const sampleRate = 11025;
+      const numSamples = Math.max(11025, Math.floor(sampleRate * durationSec));
+      const buffer = new ArrayBuffer(44 + numSamples * 2);
+      const view = new DataView(buffer);
+
+      const writeStr = (off, s) => {
+        for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
+      };
+      writeStr(0, "RIFF");
+      view.setUint32(4, 36 + numSamples * 2, true);
+      writeStr(8, "WAVE");
+      writeStr(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, "data");
+      view.setUint32(40, numSamples * 2, true);
+
+      for (let i = 0; i < numSamples; i++) {
+        const t = i / sampleRate;
+        const beat = Math.sin(2 * Math.PI * (t * 2.5)) > 0 ? freqA : freqB;
+        const env = Math.min(1, (numSamples - i) / (sampleRate * 0.4));
+        const sample = Math.sin(2 * Math.PI * beat * t) * 0.25 * env;
+        view.setInt16(44 + i * 2, Math.max(-32767, Math.min(32767, sample * 32767)), true);
+      }
+
+      const blob = new Blob([buffer], { type: "audio/wav" });
+      return URL.createObjectURL(blob);
+    }
+
+    function addDemoMusic() {
+      const samples = [
+        { title: "Demo Hit 01 — Petrecere Live", dur: 28, f1: 220, f2: 277.18 },
+        { title: "Demo Hit 02 — Dance & Sunset", dur: 26, f1: 261.63, f2: 329.63 },
+        { title: "Demo Hit 03 — Radio Gupi Mix", dur: 30, f1: 196.0, f2: 293.66 }
+      ];
+      samples.forEach((s) => {
+        state.musicTracks.push({
+          id: "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          title: s.title,
+          folder: "Demo Muzică",
+          duration: s.dur,
+          isDemo: true,
+          url: createToneWavUrl(s.f1, s.f2, s.dur)
+        });
+      });
+      renderPlaylists();
+      scheduleAutoSave();
+    }
+
+    function addDemoJingles() {
+      const jingles = [
+        { title: "Jingle Radio Haimana — Live", dur: 4, f1: 440, f2: 554.37 },
+        { title: "Jingle Concurs Gupi — Peștișori", dur: 4, f1: 523.25, f2: 659.25 }
+      ];
+      jingles.forEach((j) => {
+        state.jingleTracks.push({
+          id: "j_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          title: j.title,
+          folder: "Demo Jingle",
+          duration: j.dur,
+          isDemo: true,
+          url: createToneWavUrl(j.f1, j.f2, j.dur)
+        });
+      });
+      renderPlaylists();
+      scheduleAutoSave();
+    }
+
+    // Încărcare fișiere audio în loturi (optimizat pentru Android / sute de fișiere)
+    async function ingestFilesBatch(fileList, targetList, defaultFolder) {
+      const files = Array.from(fileList || []).filter((f) => {
+        return f.type.startsWith("audio/") || /\.(mp3|wav|ogg|flac|m4a|aac|opus|webm)$/i.test(f.name);
+      });
+      if (!files.length) return;
+
+      const batchSize = 15;
+      for (let i = 0; i < files.length; i += batchSize) {
+        const chunk = files.slice(i, i + batchSize);
+        for (const file of chunk) {
+          const url = URL.createObjectURL(file);
+          const relPath = file.webkitRelativePath || file.name;
+          const parts = relPath.split("/");
+          const folderName = parts.length > 1 ? parts[parts.length - 2] : defaultFolder;
+          const cleanName = file.name.replace(/\.[^/.]+$/, "");
+
+          const duration = await new Promise((resolve) => {
+            const probe = new Audio();
+            probe.preload = "metadata";
+            probe.onloadedmetadata = () => resolve(Number.isFinite(probe.duration) && probe.duration > 0 ? probe.duration : 30);
+            probe.onerror = () => resolve(30);
+            probe.src = url;
+          });
+
+          targetList.push({
+            id: "trk_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+            title: cleanName,
+            folder: folderName,
+            duration,
+            isDemo: false,
+            url
+          });
+        }
+        renderPlaylists();
+        await new Promise((r) => setTimeout(r, 10));
+      }
+      scheduleAutoSave();
+    }
+
+    function pickNextMusicIndex(cfg) {
+      const len = state.musicTracks.length;
+      if (!len) return -1;
+      if (cfg.shuffle && len > 1) {
+        let next = Math.floor(Math.random() * len);
+        if (next === cfg.index) next = (next + 1) % len;
+        return next;
+      }
+      const next = cfg.index + 1;
+      if (next >= len) {
+        return cfg.repeatAll ? 0 : -1;
+      }
+      return next;
+    }
+
+    function recordSongPlayedStat() {
+      state.stats.songsPlayed = Number(state.stats.songsPlayed || 0) + 1;
+      renderStats();
+    }
+
+    // PLAYER 1 CONTROALE
+    function loadTrackOnChannel(ch, track) {
+      if (!track) return;
+      if (!track.url) {
+        track.url = createToneWavUrl(240, 300, track.duration || 28);
+      }
+      ch.track = track;
+      ch.audio.src = track.url;
+      ch.audio.load();
+    }
+
+    function playP1(idx = null) {
+      ensureAudioContext();
+      attachWebAudioGain(p1Ch);
+      if (!state.musicTracks.length) return;
+      if (typeof idx === "number" && idx >= 0) {
+        state.p1.index = idx;
+        loadTrackOnChannel(p1Ch, state.musicTracks[idx]);
+      } else if (!p1Ch.track || state.p1.index < 0) {
+        state.p1.index = state.p1.shuffle
+          ? Math.floor(Math.random() * state.musicTracks.length)
+          : 0;
+        loadTrackOnChannel(p1Ch, state.musicTracks[state.p1.index]);
+      }
+      applyP1Gain(1.0);
+      p1Ch.audio.play().catch(() => {});
+      recordSongPlayedStat();
+      updateDeckUI();
+    }
+
+    function pauseP1() {
+      p1Ch.audio.pause();
+      updateDeckUI();
+    }
+
+    function stopP1() {
+      p1Ch.audio.pause();
+      p1Ch.audio.currentTime = 0;
+      document.getElementById("card-p1").classList.remove("ending-soon");
+      updateDeckUI();
+    }
+
+    function nextP1() {
+      if (!state.musicTracks.length) return;
+      if (state.p1.repeat1 && state.p1.index >= 0) {
+        playP1(state.p1.index);
+        return;
+      }
+      const nextIdx = pickNextMusicIndex(state.p1);
+      if (nextIdx >= 0) {
+        playP1(nextIdx);
+      } else {
+        stopP1();
+      }
+    }
+
+    p1Ch.audio.addEventListener("ended", () => {
+      nextP1();
+    });
+
+    // PLAYER 2 (AUTO-MIX + CROSSFADER 3..15s)
+    function getP2ActiveDeck() {
+      return p2ActiveKey === "A" ? p2DeckA : p2DeckB;
+    }
+
+    function getP2StandbyDeck() {
+      return p2ActiveKey === "A" ? p2DeckB : p2DeckA;
+    }
+
+    function playP2(idx = null, instantMix = false) {
+      ensureAudioContext();
+      attachWebAudioGain(p2DeckA);
+      attachWebAudioGain(p2DeckB);
+      if (!state.musicTracks.length) return;
+
+      const targetIdx = typeof idx === "number" && idx >= 0
+        ? idx
+        : (state.p2.index >= 0 ? state.p2.index : (state.p2.shuffle ? Math.floor(Math.random() * state.musicTracks.length) : 0));
+
+      const track = state.musicTracks[targetIdx];
+      if (!track) return;
+
+      const active = getP2ActiveDeck();
+      const standby = getP2StandbyDeck();
+
+      if (instantMix && active.track && !active.audio.paused) {
+        // Mixare instantă pe deck-ul de rezervă și fade out pe deck-ul curent
+        if (!track.url) track.url = createToneWavUrl(260, 340, track.duration || 28);
+        standby.track = track;
+        standby.audio.src = track.url;
+        standby.audio.currentTime = 0;
+        standby.audio.play().catch(() => {});
+        state.p2.index = targetIdx;
+        p2MixingInProgress = true;
+        recordSongPlayedStat();
+
+        const steps = 20;
+        const stepMs = 80;
+        let step = 0;
+        const fadeTimer = setInterval(() => {
+          step++;
+          const prog = Math.min(1, step / steps);
+          if (p2ActiveKey === "A") {
+            applyP2Gains(1 - prog, prog);
+          } else {
+            applyP2Gains(prog, 1 - prog);
+          }
+          if (step >= steps) {
+            clearInterval(fadeTimer);
+            active.audio.pause();
+            active.audio.currentTime = 0;
+            p2ActiveKey = p2ActiveKey === "A" ? "B" : "A";
+            p2MixingInProgress = false;
+            state.p2.crossfade = p2ActiveKey === "A" ? -100 : 100;
+            document.getElementById("p2-xfade").value = state.p2.crossfade;
+            applyP2Gains(1, 1);
+            updateDeckUI();
+          }
+        }, stepMs);
+        return;
+      }
+
+      state.p2.index = targetIdx;
+      loadTrackOnChannel(active, track);
+      active.audio.currentTime = 0;
+      state.p2.crossfade = p2ActiveKey === "A" ? -100 : 100;
+      document.getElementById("p2-xfade").value = state.p2.crossfade;
+      applyP2Gains(1, 1);
+      active.audio.play().catch(() => {});
+      recordSongPlayedStat();
+      updateDeckUI();
+    }
+
+    function triggerAutoMixIfDue() {
+      const active = getP2ActiveDeck();
+      const standby = getP2StandbyDeck();
+      if (!active.track || active.audio.paused || p2MixingInProgress) return;
+
+      const dur = Number.isFinite(active.audio.duration) && active.audio.duration > 0
+        ? active.audio.duration
+        : (active.track.duration || 28);
+      const remaining = Math.max(0, dur - active.audio.currentTime);
+      const overlapSec = Number(state.p2.overlapSec || 6);
+
+      if (remaining > 0 && remaining <= overlapSec) {
+        const nextIdx = state.p2.repeat1
+          ? state.p2.index
+          : pickNextMusicIndex(state.p2);
+        if (nextIdx < 0) return;
+
+        const nextTrack = state.musicTracks[nextIdx];
+        if (!nextTrack) return;
+        if (!nextTrack.url) nextTrack.url = createToneWavUrl(250, 330, nextTrack.duration || 28);
+
+        p2MixingInProgress = true;
+        state.p2.index = nextIdx;
+        standby.track = nextTrack;
+        standby.audio.src = nextTrack.url;
+        standby.audio.currentTime = 0;
+        standby.audio.play().catch(() => {});
+        recordSongPlayedStat();
+
+        const totalSteps = Math.max(5, Math.round(overlapSec * 5));
+        const intervalMs = Math.max(80, Math.round((overlapSec * 1000) / totalSteps));
+        let currentStep = 0;
+
+        const mixInterval = setInterval(() => {
+          currentStep++;
+          const t = Math.min(1, currentStep / totalSteps);
+          if (p2ActiveKey === "A") {
+            applyP2Gains(1 - t, t);
+            state.p2.crossfade = Math.round(-100 + t * 200);
+          } else {
+            applyP2Gains(t, 1 - t);
+            state.p2.crossfade = Math.round(100 - t * 200);
+          }
+          document.getElementById("p2-xfade").value = state.p2.crossfade;
+          document.getElementById("p2-xfade-val").textContent = state.p2.crossfade + "%";
+
+          if (currentStep >= totalSteps) {
+            clearInterval(mixInterval);
+            active.audio.pause();
+            active.audio.currentTime = 0;
+            p2ActiveKey = p2ActiveKey === "A" ? "B" : "A";
+            p2MixingInProgress = false;
+            applyP2Gains(1, 1);
+            updateDeckUI();
+          }
+        }, intervalMs);
+      }
+    }
+
+    p2DeckA.audio.addEventListener("ended", () => {
+      if (p2ActiveKey === "A" && !p2MixingInProgress) {
+        const nextIdx = state.p2.repeat1 ? state.p2.index : pickNextMusicIndex(state.p2);
+        if (nextIdx >= 0) playP2(nextIdx, false);
+        else updateDeckUI();
+      }
+    });
+
+    p2DeckB.audio.addEventListener("ended", () => {
+      if (p2ActiveKey === "B" && !p2MixingInProgress) {
+        const nextIdx = state.p2.repeat1 ? state.p2.index : pickNextMusicIndex(state.p2);
+        if (nextIdx >= 0) playP2(nextIdx, false);
+        else updateDeckUI();
+      }
+    });
+
+    // PLAYER 4 (JINGLES AUTOMAT CU INTERVAL 2..20 MIN + AUTO-DUCKING)
+    let p4LastIdx = -1;
+
+    function pickRandomJingle() {
+      const list = state.jingleTracks;
+      if (!list.length) return null;
+      if (list.length === 1) {
+        p4LastIdx = 0;
+        return list[0];
+      }
+      let idx = Math.floor(Math.random() * list.length);
+      if (idx === p4LastIdx) idx = (idx + 1) % list.length;
+      p4LastIdx = idx;
+      return list[idx];
+    }
+
+    function scheduleNextP4Timer() {
+      const mins = Number(state.p4.intervalMin || 0);
+      if (mins <= 0) {
+        state.p4.nextRunAt = 0;
+        return;
+      }
+      state.p4.nextRunAt = Date.now() + mins * 60 * 1000;
+    }
+
+    function playSingleJingleNow(specificTrack = null) {
+      ensureAudioContext();
+      attachWebAudioGain(p4Ch);
+      const track = specificTrack || pickRandomJingle();
+      if (!track) return;
+      if (!track.url) track.url = createToneWavUrl(480, 620, track.duration || 4);
+
+      p4Ch.track = track;
+      p4Ch.audio.src = track.url;
+      p4Ch.audio.currentTime = 0;
+      p4DuckingActive = true;
+      applyP1Gain(1.0);
+      applyP2Gains(1.0, 1.0);
+      applyP4Gain();
+      p4Ch.audio.play().catch(() => {});
+      updateDeckUI();
+    }
+
+    p4Ch.audio.addEventListener("ended", () => {
+      // Se oprește la finalul jingle-ului și așteaptă expirarea intervalului configurat (2..20 min)
+      p4DuckingActive = false;
+      applyP1Gain(1.0);
+      applyP2Gains(1.0, 1.0);
+      scheduleNextP4Timer();
+      scheduleAutoSave();
+      updateDeckUI();
+    });
+
+    function startP4AutoMode() {
+      ensureAudioContext();
+      state.p4.autoActive = true;
+      if (!Number(state.p4.intervalMin)) {
+        state.p4.intervalMin = 2;
+        document.getElementById("p4-interval").value = "2";
+      }
+      playSingleJingleNow();
+      scheduleNextP4Timer();
+      scheduleAutoSave();
+      updateDeckUI();
+    }
+
+    function stopP4() {
+      state.p4.autoActive = false;
+      state.p4.nextRunAt = 0;
+      p4Ch.audio.pause();
+      p4Ch.audio.currentTime = 0;
+      p4DuckingActive = false;
+      applyP1Gain(1.0);
+      applyP2Gains(1.0, 1.0);
+      scheduleAutoSave();
+      updateDeckUI();
+    }
+
+    // Buclă timer pentru Player 4 Automat, Auto-Mix și Alertă Ultimele 15s
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(Number.isFinite(sec) ? sec : 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+    }
+
+    let forcedAlert15 = { p1: false, p2: false };
+
+    setInterval(() => {
+      // 1. Verificare timer Player 4
+      const badge = document.getElementById("p4-timer-badge");
+      if (state.p4.autoActive && Number(state.p4.intervalMin) > 0) {
+        if (!state.p4.nextRunAt) scheduleNextP4Timer();
+        const remMs = Math.max(0, state.p4.nextRunAt - Date.now());
+        const remSec = Math.ceil(remMs / 1000);
+        badge.textContent = "Următorul în: " + fmtTime(remSec);
+        if (remMs <= 0 && p4Ch.audio.paused) {
+          playSingleJingleNow();
+          scheduleNextP4Timer();
+        }
+      } else {
+        badge.textContent = Number(state.p4.intervalMin) > 0
+          ? "Timer setat: " + state.p4.intervalMin + " min (Oprit)"
+          : "Interval: Oprit";
+      }
+
+      // 2. Auto-Mix Player 2
+      triggerAutoMixIfDue();
+
+      // 3. Actualizare timpi & avertizare ultimele 15 secunde pe P1 și P2
+      const p1Dur = Number.isFinite(p1Ch.audio.duration) && p1Ch.audio.duration > 0 ? p1Ch.audio.duration : (p1Ch.track?.duration || 0);
+      const p1Rem = p1Dur > 0 && !p1Ch.audio.paused ? Math.max(0, p1Dur - p1Ch.audio.currentTime) : 999;
+      document.getElementById("p1-cur").textContent = fmtTime(p1Ch.audio.currentTime);
+      document.getElementById("p1-dur").textContent = fmtTime(p1Dur);
+      document.getElementById("p1-rem").textContent = "Rămase: " + fmtTime(p1Rem === 999 ? 0 : p1Rem);
+      if (p1Dur > 0 && !p1Ch.audio.paused) {
+        document.getElementById("p1-seek").value = (p1Ch.audio.currentTime / p1Dur) * 100;
+      }
+      const p1Alert = forcedAlert15.p1 || (!p1Ch.audio.paused && p1Rem <= 15);
+      document.getElementById("card-p1").classList.toggle("ending-soon", p1Alert);
+
+      const p2Act = getP2ActiveDeck();
+      const p2Dur = Number.isFinite(p2Act.audio.duration) && p2Act.audio.duration > 0 ? p2Act.audio.duration : (p2Act.track?.duration || 0);
+      const p2Rem = p2Dur > 0 && !p2Act.audio.paused ? Math.max(0, p2Dur - p2Act.audio.currentTime) : 999;
+      document.getElementById("p2-cur").textContent = fmtTime(p2Act.audio.currentTime);
+      document.getElementById("p2-dur").textContent = fmtTime(p2Dur);
+      document.getElementById("p2-rem").textContent = "Rămase: " + fmtTime(p2Rem === 999 ? 0 : p2Rem);
+      if (p2Dur > 0 && !p2Act.audio.paused) {
+        document.getElementById("p2-seek").value = (p2Act.audio.currentTime / p2Dur) * 100;
+      }
+      const p2Alert = forcedAlert15.p2 || (!p2Act.audio.paused && p2Rem <= 15);
+      document.getElementById("card-p2").classList.toggle("ending-soon", p2Alert);
+
+      const p4Dur = Number.isFinite(p4Ch.audio.duration) && p4Ch.audio.duration > 0 ? p4Ch.audio.duration : (p4Ch.track?.duration || 0);
+      document.getElementById("p4-cur").textContent = fmtTime(p4Ch.audio.currentTime);
+      document.getElementById("p4-dur").textContent = fmtTime(p4Dur);
+    }, 250);
+
+    function updateDeckUI() {
+      document.getElementById("p1-title").textContent = p1Ch.track ? p1Ch.track.title : "Nicio piesă încărcată";
+      document.getElementById("p1-state").textContent = p1Ch.audio.paused ? "Pauză / Oprit" : "Redare";
+      document.getElementById("p1-rep1").classList.toggle("active-mode", Boolean(state.p1.repeat1));
+      document.getElementById("p1-repall").classList.toggle("active-mode", Boolean(state.p1.repeatAll));
+      document.getElementById("p1-shuffle").classList.toggle("active-mode", Boolean(state.p1.shuffle));
+
+      const p2Act = getP2ActiveDeck();
+      document.getElementById("p2-title").textContent = p2Act.track
+        ? `[Deck ${p2ActiveKey}] ${p2Act.track.title}`
+        : "Nicio piesă încărcată";
+      document.getElementById("p2-state").textContent = p2MixingInProgress
+        ? "Auto-Mix..."
+        : (p2Act.audio.paused ? "Pauză / Standby" : "Redare");
+      document.getElementById("p2-rep1").classList.toggle("active-mode", Boolean(state.p2.repeat1));
+      document.getElementById("p2-repall").classList.toggle("active-mode", Boolean(state.p2.repeatAll));
+      document.getElementById("p2-shuffle").classList.toggle("active-mode", Boolean(state.p2.shuffle));
+
+      document.getElementById("p4-title").textContent = p4Ch.track ? p4Ch.track.title : "Niciun jingle încărcat";
+    }
+
+    // Randare playlisturi separate
+    function renderPlaylists() {
+      const mList = document.getElementById("music-playlist");
+      const jList = document.getElementById("jingle-playlist");
+      document.getElementById("music-count").textContent = state.musicTracks.length + " piese";
+      document.getElementById("jingle-count").textContent = state.jingleTracks.length + " jingle-uri";
+
+      mList.innerHTML = state.musicTracks.length
+        ? state.musicTracks.map((t, idx) => `
+            <div class="track-item">
+              <div class="track-meta">
+                <strong>${idx + 1}. ${escapeHtml(t.title)}</strong>
+                <small>Dosar: ${escapeHtml(t.folder || "Local")} • ${fmtTime(t.duration)}</small>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="primary" onclick="playP1(${idx})" style="min-height:36px;">▶ P1</button>
+                <button class="success" onclick="playP2(${idx}, false)" style="min-height:36px;">▶ P2</button>
+                <button class="warn" onclick="playP2(${idx}, true)" style="min-height:36px;">⚡ Mix P2</button>
+              </div>
+            </div>
+          `).join("")
+        : `<div class="track-item"><small>Nu există piese în playlistul de muzică. Încarcă fișiere sau apasă "+ Piese Demo".</small></div>`;
+
+      jList.innerHTML = state.jingleTracks.length
+        ? state.jingleTracks.map((t, idx) => `
+            <div class="track-item">
+              <div class="track-meta">
+                <strong>${idx + 1}. ${escapeHtml(t.title)}</strong>
+                <small>Dosar: ${escapeHtml(t.folder || "Jingles")} • ${fmtTime(t.duration)}</small>
+              </div>
+              <button class="primary" onclick="playSingleJingleNow(state.jingleTracks[${idx}])" style="min-height:36px;">📢 Redă P4</button>
+            </div>
+          `).join("")
+        : `<div class="track-item"><small>Nu există jingle-uri în playlistul Player 4. Încarcă fișiere sau apasă "+ Jingle Demo".</small></div>`;
+    }
+
+    // Timestamp română complet
+    function getRoStamp(ms = Date.now()) {
+      const d = new Date(ms);
+      const wdRaw = new Intl.DateTimeFormat("ro-RO", { weekday: "long" }).format(d);
+      const weekday = wdRaw.charAt(0).toUpperCase() + wdRaw.slice(1);
+      const day = String(d.getDate()).padStart(2, "0");
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const year = d.getFullYear();
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      return { weekday, date: `${day}.${month}.${year}`, time: `${hh}:${mm}`, timestampMs: ms };
+    }
+
+    // Arhivă Câștigători
+    function addWinner({ displayName, prize, listSource, gupiCount, status }) {
+      const stamp = getRoStamp();
+      const gupiNum = Number(gupiCount || 0);
+      state.winnersArchive.unshift({
+        id: "w_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        displayName: (displayName || "Câștigător").trim(),
+        prize: (prize || "Premiu").trim(),
+        listSource: listSource || "Lista 1",
+        gupiCount: gupiNum,
+        status: status === "Expirat" ? "Expirat" : "Revendicat",
+        weekday: stamp.weekday,
+        date: stamp.date,
+        time: stamp.time,
+        timestampMs: stamp.timestampMs
+      });
+      state.stats.prizesAwarded = Number(state.stats.prizesAwarded || 0) + 1;
+      state.stats.gupiCollected = Number(state.stats.gupiCollected || 0) + gupiNum;
+      renderWinners();
+      renderStats();
+      scheduleAutoSave();
+    }
+
+    function getFilteredWinners() {
+      const q = (document.getElementById("winners-search").value || "").trim().toLowerCase();
+      const st = document.getElementById("winners-status").value;
+      return state.winnersArchive.filter((w) => {
+        if (st !== "ALL" && w.status !== st) return false;
+        if (!q) return true;
+        return [w.displayName, w.prize, w.listSource, w.weekday, w.date, w.time, String(w.gupiCount)]
+          .join(" ")
+          .toLowerCase()
+          .includes(q);
+      });
+    }
+
+    function renderWinners() {
+      const tbody = document.getElementById("winners-tbody");
+      const rows = getFilteredWinners();
+      tbody.innerHTML = rows.length
+        ? rows.map((w) => `
+            <tr>
+              <td><strong>${escapeHtml(w.displayName)}</strong></td>
+              <td>${escapeHtml(w.prize)}</td>
+              <td>${escapeHtml(w.listSource)}</td>
+              <td>${escapeHtml(w.gupiCount)}</td>
+              <td><span class="badge ${w.status === "Revendicat" ? "badge-ok" : "badge-warn"}">${escapeHtml(w.status)}</span></td>
+              <td>${escapeHtml(w.weekday)}, ${escapeHtml(w.date)}</td>
+              <td>${escapeHtml(w.time)}</td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="7">Nicio înregistrare în arhivă.</td></tr>`;
+    }
+
+    // Preferințe Muzicale & Cereri (extragere automată parts[2] din Nume | Gupi | Melodie)
+    function addMusicRequestEntry({ requester, song, gupiCount, listSource, status = "În așteptare" }) {
+      const cleanReq = (requester || "Ascultător").trim();
+      const cleanSong = (song || "").trim();
+      if (!cleanSong) return false;
+
+      const norm = (s) => s.toLowerCase().replace(/\s+/g, " ").trim();
+      const exists = state.musicRequestsArchive.some(
+        (item) => norm(item.requester) === norm(cleanReq) && norm(item.song) === norm(cleanSong)
+      );
+      if (exists) return false;
+
+      const stamp = getRoStamp();
+      const gupiNum = Number(gupiCount || 0);
+      state.musicRequestsArchive.unshift({
+        id: "req_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        requester: cleanReq,
+        song: cleanSong,
+        gupiCount: gupiNum,
+        listSource: listSource || "Lista 1",
+        status,
+        date: stamp.date,
+        time: stamp.time,
+        timestampMs: stamp.timestampMs
+      });
+      state.stats.gupiCollected = Number(state.stats.gupiCollected || 0) + gupiNum;
+      return true;
+    }
+
+    function parseLiveListText(rawText, listSource) {
+      const lines = (rawText || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      let added = 0;
+      for (const line of lines) {
+        const parts = line.split("|").map((p) => p.trim());
+        const name = parts[0] || "Ascultător";
+        const gupi = Number((parts[1] || "0").replace(/[^\d.-]/g, "")) || 0;
+        const song = parts.slice(2).join(" | ").trim();
+        if (song && addMusicRequestEntry({ requester: name, song, gupiCount: gupi, listSource })) {
+          added++;
+        }
+      }
+      renderMusicRequests();
+      renderStats();
+      scheduleAutoSave();
+      return added;
+    }
+
+    function getFilteredMusicRequests() {
+      const f = document.getElementById("music-filter").value;
+      return state.musicRequestsArchive.filter((r) => {
+        if (f === "PLAYED") return r.status === "Redată";
+        if (f === "UNPLAYED") return r.status !== "Redată";
+        return true;
+      });
+    }
+
+    function renderMusicRequests() {
+      const tbody = document.getElementById("music-req-tbody");
+      const list = getFilteredMusicRequests();
+      tbody.innerHTML = list.length
+        ? list.map((r) => `
+            <tr>
+              <td><strong>${escapeHtml(r.song)}</strong></td>
+              <td>${escapeHtml(r.requester)} • ${escapeHtml(r.gupiCount)} Gupi (${escapeHtml(r.listSource)})</td>
+              <td>${escapeHtml(r.date)} ${escapeHtml(r.time)}</td>
+              <td>
+                <select onchange="changeReqStatus('${r.id}', this.value)" style="min-height:34px;">
+                  <option value="În așteptare" ${r.status === "În așteptare" ? "selected" : ""}>În așteptare</option>
+                  <option value="Redată" ${r.status === "Redată" ? "selected" : ""}>Redată</option>
+                  <option value="Negăsită" ${r.status === "Negăsită" ? "selected" : ""}>Negăsită</option>
+                </select>
+              </td>
+              <td>
+                <button class="primary" onclick="loadRequestToPlayer('${r.id}')" style="min-height:34px;">▶ Încarcă (Redată)</button>
+              </td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="5">Nicio melodie în această categorie.</td></tr>`;
+    }
+
+    window.changeReqStatus = (id, val) => {
+      const item = state.musicRequestsArchive.find((x) => x.id === id);
+      if (item) {
+        item.status = val;
+        renderMusicRequests();
+        scheduleAutoSave();
+      }
+    };
+
+    window.loadRequestToPlayer = (id) => {
+      const item = state.musicRequestsArchive.find((x) => x.id === id);
+      if (!item) return;
+      item.status = "Redată";
+      // Dacă există piesă potrivită în playlistul de muzică, o pornește pe P1; altfel marchează Redată și actualizează titlul P1
+      const matchIdx = state.musicTracks.findIndex((t) => t.title.toLowerCase().includes(item.song.toLowerCase()));
+      if (matchIdx >= 0) {
+        playP1(matchIdx);
+      } else {
+        p1Ch.track = { id: item.id, title: `${item.song} (${item.requester})`, duration: 30, isDemo: true, url: createToneWavUrl(260, 320, 30) };
+        playP1(state.p1.index);
+      }
+      renderMusicRequests();
+      renderStats();
+      scheduleAutoSave();
+    };
+
+    // Criterii & Evaluare Participanți
+    function renderCriteria() {
+      const box = document.getElementById("criteria-list");
+      box.innerHTML = state.criteriaList.length
+        ? state.criteriaList.map((c) => `
+            <div class="track-item">
+              <div class="track-meta">
+                <strong>${escapeHtml(c.label)}</strong>
+                <small>Minim Gupi: ${c.minGupi} • Abonat: ${c.sub}</small>
+              </div>
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="checkbox" ${c.active ? "checked" : ""} onchange="toggleCriteria('${c.id}', this.checked)" />
+                <span>Activ</span>
+              </label>
+            </div>
+          `).join("")
+        : `<div class="track-item"><small>Nu există criterii definite.</small></div>`;
+    }
+
+    window.toggleCriteria = (id, checked) => {
+      const c = state.criteriaList.find((x) => x.id === id);
+      if (c) {
+        c.active = checked;
+        scheduleAutoSave();
+      }
+    };
+
+    function evaluateParticipants() {
+      const activeRules = state.criteriaList.filter((c) => c.active);
+      const lines = (document.getElementById("participants-eval-input").value || "")
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter(Boolean);
+
+      const eligible = [];
+      for (const line of lines) {
+        const parts = line.split("|").map((p) => p.trim());
+        const name = parts[0] || "Participant";
+        const gupi = Number((parts[1] || "0").replace(/[^\d.-]/g, "")) || 0;
+        const subRaw = (parts[3] || parts[2] || "").toLowerCase();
+        const isSub = subRaw.includes("da") || subRaw.includes("yes") || subRaw.includes("true");
+
+        const passesAll = activeRules.every((rule) => {
+          if (gupi < Number(rule.minGupi || 0)) return false;
+          if (rule.sub === "YES" && !isSub) return false;
+          if (rule.sub === "NO" && isSub) return false;
+          return true;
+        });
+
+        if (passesAll) eligible.push(`${name} (${gupi} Gupi)`);
+      }
+
+      document.getElementById("eligible-output").textContent = eligible.length
+        ? "Eligibili (" + eligible.length + "): " + eligible.join(", ")
+        : "Niciun participant nu îndeplinește criteriile active.";
+    }
+
+    // Sincronizare Live Automată
+    let liveSyncTimer = null;
+    async function runLiveSync() {
+      const url = (document.getElementById("live-sync-url").value || "").trim();
+      state.liveSync.url = url;
+      state.liveSync.intervalMs = Number(document.getElementById("live-sync-interval").value || 0);
+
+      if (url) {
+        try {
+          const resp = await fetch(url, { cache: "no-store" });
+          if (resp.ok) {
+            const txt = await resp.text();
+            document.getElementById("live-list-text").value = txt;
+            parseLiveListText(txt, document.getElementById("live-list-source").value);
+          }
+        } catch (_) {}
+      } else {
+        const currentTxt = document.getElementById("live-list-text").value;
+        if (currentTxt.trim()) {
+          parseLiveListText(currentTxt, document.getElementById("live-list-source").value);
+        }
+      }
+
+      const stamp = getRoStamp();
+      state.liveSync.lastSync = `${stamp.date} ${stamp.time}`;
+      document.getElementById("last-sync-label").textContent = "Ultima sincronizare: " + state.liveSync.lastSync;
+      scheduleAutoSave();
+    }
+
+    function resetLiveSyncTimer() {
+      clearInterval(liveSyncTimer);
+      const ms = Number(state.liveSync.intervalMs || 0);
+      if (ms > 0) {
+        liveSyncTimer = setInterval(runLiveSync, ms);
+      }
+    }
+
+    // Statistici Emisiune
+    function renderStats() {
+      document.getElementById("stat-songs").textContent = state.stats.songsPlayed || 0;
+      document.getElementById("stat-gupi").textContent = state.stats.gupiCollected || 0;
+      document.getElementById("stat-prizes").textContent = state.stats.prizesAwarded || 0;
+
+      const counts = {};
+      for (const r of state.musicRequestsArchive) {
+        counts[r.requester] = (counts[r.requester] || 0) + 1;
+      }
+      const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 8);
+      document.getElementById("top-listeners-list").innerHTML = sorted.length
+        ? sorted.map(([name, cnt], i) => `
+            <div class="track-item">
+              <strong>#${i + 1} ${escapeHtml(name)}</strong>
+              <span class="badge badge-info">${cnt} cereri</span>
+            </div>
+          `).join("")
+        : `<div class="track-item"><small>Încă nu există cereri înregistrate.</small></div>`;
+    }
+
+    // Exporturi & Salvare HTML / JSON
+    function downloadTextFile(content, filename, mime = "text/plain;charset=utf-8") {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    document.getElementById("btn-save-html").addEventListener("click", () => {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      downloadTextFile(htmlContent, "index.html", "text/html;charset=utf-8");
+    });
+
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      downloadTextFile(JSON.stringify(serializeSafeState(), null, 2), `backup-studio-radio-${Date.now()}.json`, "application/json");
+    });
+
+    document.getElementById("input-import-json").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const txt = await file.text();
+        const parsed = JSON.parse(txt);
+        state = { ...structuredClone(defaultState), ...parsed };
+        await saveNow();
+        hydrateAllUI();
+        alert("Backup JSON importat cu succes!");
+      } catch (_) {
+        alert("Fișierul JSON nu este valid.");
+      }
+      e.target.value = "";
+    });
+
+    document.getElementById("btn-new-round").addEventListener("click", async () => {
+      // Resetează doar runda curentă, păstrând arhivele permanente și setările
+      state.p1.index = -1;
+      state.p2.index = -1;
+      stopP1();
+      getP2ActiveDeck().audio.pause();
+      await saveNow();
+      updateDeckUI();
+      alert("Rundă nouă pornită! Arhivele permanente rămân intacte.");
+    });
+
+    document.getElementById("btn-exp-csv").addEventListener("click", () => {
+      const rows = getFilteredWinners();
+      const csv = "\uFEFFNume;Premiu;Lista;Gupi;Status;Zi;Data;Ora\n" +
+        rows.map((w) => [w.displayName, w.prize, w.listSource, w.gupiCount, w.status, w.weekday, w.date, w.time].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n");
+      downloadTextFile(csv, `castigatori-${Date.now()}.csv`, "text/csv;charset=utf-8");
+    });
+
+    document.getElementById("btn-exp-xls").addEventListener("click", () => {
+      const rows = getFilteredWinners();
+      const htmlTable = `<table border="1"><tr><th>Nume</th><th>Premiu</th><th>Lista</th><th>Gupi</th><th>Status</th><th>Zi</th><th>Data</th><th>Ora</th></tr>` +
+        rows.map((w) => `<tr><td>${escapeHtml(w.displayName)}</td><td>${escapeHtml(w.prize)}</td><td>${escapeHtml(w.listSource)}</td><td>${w.gupiCount}</td><td>${escapeHtml(w.status)}</td><td>${escapeHtml(w.weekday)}</td><td>${escapeHtml(w.date)}</td><td>${escapeHtml(w.time)}</td></tr>`).join("") +
+        `</table>`;
+      downloadTextFile(htmlTable, `castigatori-${Date.now()}.xls`, "application/vnd.ms-excel;charset=utf-8");
+    });
+
+    document.getElementById("btn-exp-txt").addEventListener("click", () => {
+      const rows = getFilteredWinners();
+      const txt = rows.map((w, i) => `${i + 1}. [${w.weekday}, ${w.date} ${w.time}] ${w.displayName} - ${w.prize} (${w.listSource}, ${w.gupiCount} Gupi) [${w.status}]`).join("\n");
+      downloadTextFile(txt, `castigatori-${Date.now()}.txt`, "text/plain;charset=utf-8");
+    });
+
+    document.getElementById("btn-exp-music-txt").addEventListener("click", () => {
+      const rows = getFilteredMusicRequests();
+      const txt = rows.map((r, i) => `${i + 1}. [${r.date} ${r.time}] ${r.song} — ${r.requester} (${r.gupiCount} Gupi, ${r.listSource}) [${r.status}]`).join("\n");
+      downloadTextFile(txt, `cereri-muzica-${Date.now()}.txt`, "text/plain;charset=utf-8");
+    });
+
+    // Conectare controale UI
+    document.getElementById("p1-play").addEventListener("click", () => playP1());
+    document.getElementById("p1-pause").addEventListener("click", pauseP1);
+    document.getElementById("p1-stop").addEventListener("click", stopP1);
+    document.getElementById("p1-next").addEventListener("click", nextP1);
+    document.getElementById("p1-rep1").addEventListener("click", () => { state.p1.repeat1 = !state.p1.repeat1; updateDeckUI(); });
+    document.getElementById("p1-repall").addEventListener("click", () => { state.p1.repeatAll = !state.p1.repeatAll; updateDeckUI(); });
+    document.getElementById("p1-shuffle").addEventListener("click", () => { state.p1.shuffle = !state.p1.shuffle; updateDeckUI(); });
+    document.getElementById("p1-test15").addEventListener("click", () => {
+      forcedAlert15.p1 = !forcedAlert15.p1;
+      document.getElementById("card-p1").classList.toggle("ending-soon", forcedAlert15.p1);
+    });
+    document.getElementById("p1-gain").addEventListener("input", (e) => {
+      state.p1.gain = Number(e.target.value) / 100;
+      document.getElementById("p1-gain-val").textContent = e.target.value + "%";
+      applyP1Gain(1.0);
+    });
+    document.getElementById("p1-seek").addEventListener("input", (e) => {
+      const dur = p1Ch.audio.duration || p1Ch.track?.duration || 0;
+      if (dur > 0) p1Ch.audio.currentTime = (Number(e.target.value) / 100) * dur;
+    });
+
+    document.getElementById("p2-play").addEventListener("click", () => playP2(null, false));
+    document.getElementById("p2-pause").addEventListener("click", () => { getP2ActiveDeck().audio.pause(); updateDeckUI(); });
+    document.getElementById("p2-stop").addEventListener("click", () => {
+      p2MixingInProgress = false;
+      p2DeckA.audio.pause(); p2DeckA.audio.currentTime = 0;
+      p2DeckB.audio.pause(); p2DeckB.audio.currentTime = 0;
+      document.getElementById("card-p2").classList.remove("ending-soon");
+      updateDeckUI();
+    });
+    document.getElementById("p2-mixnow").addEventListener("click", () => {
+      const nextIdx = pickNextMusicIndex(state.p2);
+      if (nextIdx >= 0) playP2(nextIdx, true);
+    });
+    document.getElementById("p2-rep1").addEventListener("click", () => { state.p2.repeat1 = !state.p2.repeat1; updateDeckUI(); });
+    document.getElementById("p2-repall").addEventListener("click", () => { state.p2.repeatAll = !state.p2.repeatAll; updateDeckUI(); });
+    document.getElementById("p2-shuffle").addEventListener("click", () => { state.p2.shuffle = !state.p2.shuffle; updateDeckUI(); });
+    document.getElementById("p2-overlap").addEventListener("change", (e) => {
+      state.p2.overlapSec = Number(e.target.value);
+      document.getElementById("p2-overlap-val").textContent = state.p2.overlapSec;
+    });
+    document.getElementById("p2-xfade").addEventListener("input", (e) => {
+      state.p2.crossfade = Number(e.target.value);
+      document.getElementById("p2-xfade-val").textContent = state.p2.crossfade + "%";
+      applyP2Gains(1, 1);
+    });
+    document.getElementById("p2-gain").addEventListener("input", (e) => {
+      state.p2.gain = Number(e.target.value) / 100;
+      document.getElementById("p2-gain-val").textContent = e.target.value + "%";
+      applyP2Gains(1, 1);
+    });
+    document.getElementById("p2-seek").addEventListener("input", (e) => {
+      const act = getP2ActiveDeck();
+      const dur = act.audio.duration || act.track?.duration || 0;
+      if (dur > 0) act.audio.currentTime = (Number(e.target.value) / 100) * dur;
+    });
+
+    document.getElementById("p4-start-auto").addEventListener("click", startP4AutoMode);
+    document.getElementById("p4-trigger-now").addEventListener("click", () => playSingleJingleNow());
+    document.getElementById("p4-stop").addEventListener("click", stopP4);
+    document.getElementById("p4-interval").addEventListener("change", (e) => {
+      state.p4.intervalMin = Number(e.target.value);
+      if (state.p4.autoActive) scheduleNextP4Timer();
+    });
+    document.getElementById("p4-duck").addEventListener("input", (e) => {
+      state.p4.duckLevel = Number(e.target.value) / 100;
+      document.getElementById("p4-duck-val").textContent = e.target.value + "%";
+      applyP1Gain(1.0);
+      applyP2Gains(1.0, 1.0);
+    });
+    document.getElementById("p4-gain").addEventListener("input", (e) => {
+      state.p4.gain = Number(e.target.value) / 100;
+      document.getElementById("p4-gain-val").textContent = e.target.value + "%";
+      applyP4Gain();
+    });
+
+    // Încărcare fișiere / dosare / demo / adăugare rapidă
+    document.getElementById("music-files-input").addEventListener("change", (e) => ingestFilesBatch(e.target.files, state.musicTracks, "Fișiere Muzică"));
+    document.getElementById("music-folder-input").addEventListener("change", (e) => ingestFilesBatch(e.target.files, state.musicTracks, "Dosar Muzică"));
+    document.getElementById("jingle-files-input").addEventListener("change", (e) => ingestFilesBatch(e.target.files, state.jingleTracks, "Fișiere Jingle"));
+    document.getElementById("jingle-folder-input").addEventListener("change", (e) => ingestFilesBatch(e.target.files, state.jingleTracks, "Dosar Jingle"));
+    document.getElementById("btn-demo-music").addEventListener("click", addDemoMusic);
+    document.getElementById("btn-demo-jingles").addEventListener("click", addDemoJingles);
+
+    document.getElementById("btn-add-quick-music").addEventListener("click", () => {
+      const title = (document.getElementById("quick-music-title").value || "").trim();
+      const dur = Math.max(16, Number(document.getElementById("quick-music-sec").value || 30));
+      if (!title) return;
+      state.musicTracks.push({
+        id: "m_" + Date.now(),
+        title,
+        folder: "Rapid",
+        duration: dur,
+        isDemo: true,
+        url: createToneWavUrl(230, 310, dur)
+      });
+      document.getElementById("quick-music-title").value = "";
+      renderPlaylists();
+      scheduleAutoSave();
+    });
+
+    document.getElementById("btn-add-quick-jingle").addEventListener("click", () => {
+      const title = (document.getElementById("quick-jingle-title").value || "").trim();
+      if (!title) return;
+      state.jingleTracks.push({
+        id: "j_" + Date.now(),
+        title,
+        folder: "Rapid",
+        duration: 4,
+        isDemo: true,
+        url: createToneWavUrl(460, 580, 4)
+      });
+      document.getElementById("quick-jingle-title").value = "";
+      renderPlaylists();
+      scheduleAutoSave();
+    });
+
+    // Drag & Drop fișiere / foldere
+    function bindDropZone(elId, targetList, folderLabel) {
+      const zone = document.getElementById(elId);
+      zone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        zone.classList.add("drag-over");
+      });
+      zone.addEventListener("dragleave", () => zone.classList.remove("drag-over"));
+      zone.addEventListener("drop", async (e) => {
+        e.preventDefault();
+        zone.classList.remove("drag-over");
+        const items = Array.from(e.dataTransfer?.items || []);
+        const collectedFiles = [];
+
+        async function traverseEntry(entry, pathPrefix = "") {
+          if (!entry) return;
+          if (entry.isFile) {
+            await new Promise((res) => {
+              entry.file((file) => {
+                try {
+                  Object.defineProperty(file, "webkitRelativePath", {
+                    value: (pathPrefix ? pathPrefix + "/" : "") + file.name
+                  });
+                } catch (_) {}
+                collectedFiles.push(file);
+                res();
+              });
+            });
+          } else if (entry.isDirectory) {
+            const reader = entry.createReader();
+            await new Promise((res) => {
+              reader.readEntries(async (entries) => {
+                for (const sub of entries) {
+                  await traverseEntry(sub, pathPrefix ? `${pathPrefix}/${entry.name}` : entry.name);
+                }
+                res();
+              });
+            });
+          }
+        }
+
+        if (items.length && items[0].webkitGetAsEntry) {
+          for (const it of items) {
+            const ent = it.webkitGetAsEntry();
+            if (ent) await traverseEntry(ent, "");
+          }
+        }
+        if (!collectedFiles.length && e.dataTransfer?.files?.length) {
+          collectedFiles.push(...Array.from(e.dataTransfer.files));
+        }
+        await ingestFilesBatch(collectedFiles, targetList, folderLabel);
+      });
+    }
+
+    bindDropZone("music-dropzone", state.musicTracks, "Drop Muzică");
+    bindDropZone("jingle-dropzone", state.jingleTracks, "Drop Jingle");
+
+    // Taburi & acțiuni registre
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active-mode"));
+        document.querySelectorAll(".tab-content").forEach((c) => c.classList.remove("active"));
+        btn.classList.add("active-mode");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.getElementById("btn-add-winner").addEventListener("click", () => {
+      addWinner({
+        displayName: document.getElementById("win-name").value,
+        prize: document.getElementById("win-prize").value,
+        listSource: document.getElementById("win-list").value,
+        gupiCount: document.getElementById("win-gupi").value,
+        status: document.getElementById("win-status").value
+      });
+      document.getElementById("win-name").value = "";
+      document.getElementById("win-prize").value = "";
+    });
+
+    document.getElementById("winners-search").addEventListener("input", renderWinners);
+    document.getElementById("winners-status").addEventListener("change", renderWinners);
+
+    document.getElementById("btn-parse-list").addEventListener("click", () => {
+      const txt = document.getElementById("live-list-text").value;
+      const src = document.getElementById("live-list-source").value;
+      const added = parseLiveListText(txt, src);
+      alert("Melodii noi extrase și salvate: " + added);
+    });
+
+    document.getElementById("btn-add-req").addEventListener("click", () => {
+      const ok = addMusicRequestEntry({
+        requester: document.getElementById("req-name").value,
+        song: document.getElementById("req-song").value,
+        gupiCount: document.getElementById("req-gupi").value,
+        listSource: "Manual"
+      });
+      if (!ok) {
+        alert("Cererea există deja sau lipsește numele melodiei.");
+        return;
+      }
+      document.getElementById("req-name").value = "";
+      document.getElementById("req-song").value = "";
+      renderMusicRequests();
+      renderStats();
+      scheduleAutoSave();
+    });
+
+    document.getElementById("music-filter").addEventListener("change", renderMusicRequests);
+
+    document.getElementById("btn-add-criteria").addEventListener("click", () => {
+      const minGupi = Number(document.getElementById("crit-min-gupi").value || 0);
+      const sub = document.getElementById("crit-sub").value;
+      const customLabel = (document.getElementById("crit-label").value || "").trim();
+      const subText = sub === "YES" ? "Abonat = Da" : sub === "NO" ? "Abonat = Nu" : "Oricare";
+      state.criteriaList.push({
+        id: "crit_" + Date.now(),
+        minGupi,
+        sub,
+        label: customLabel || `Minim ${minGupi} Gupi + ${subText}`,
+        active: true
+      });
+      document.getElementById("crit-label").value = "";
+      renderCriteria();
+      scheduleAutoSave();
+    });
+
+    document.getElementById("btn-eval-participants").addEventListener("click", evaluateParticipants);
+    document.getElementById("btn-sync-now").addEventListener("click", runLiveSync);
+    document.getElementById("live-sync-interval").addEventListener("change", () => {
+      state.liveSync.intervalMs = Number(document.getElementById("live-sync-interval").value || 0);
+      resetLiveSyncTimer();
+    });
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function hydrateAllUI() {
+      document.getElementById("p1-gain").value = Math.round((state.p1.gain ?? 1.0) * 100);
+      document.getElementById("p1-gain-val").textContent = document.getElementById("p1-gain").value + "%";
+
+      document.getElementById("p2-overlap").value = String(state.p2.overlapSec ?? 6);
+      document.getElementById("p2-overlap-val").textContent = state.p2.overlapSec ?? 6;
+      document.getElementById("p2-xfade").value = state.p2.crossfade ?? 0;
+      document.getElementById("p2-xfade-val").textContent = (state.p2.crossfade ?? 0) + "%";
+      document.getElementById("p2-gain").value = Math.round((state.p2.gain ?? 1.0) * 100);
+      document.getElementById("p2-gain-val").textContent = document.getElementById("p2-gain").value + "%";
+
+      document.getElementById("p4-interval").value = String(state.p4.intervalMin ?? 2);
+      document.getElementById("p4-duck").value = Math.round((state.p4.duckLevel ?? 0.25) * 100);
+      document.getElementById("p4-duck-val").textContent = document.getElementById("p4-duck").value + "%";
+      document.getElementById("p4-gain").value = Math.round((state.p4.gain ?? 1.1) * 100);
+      document.getElementById("p4-gain-val").textContent = document.getElementById("p4-gain").value + "%";
+
+      document.getElementById("live-sync-url").value = state.liveSync.url || "";
+      document.getElementById("live-sync-interval").value = String(state.liveSync.intervalMs ?? 30000);
+      document.getElementById("last-sync-label").textContent = "Ultima sincronizare: " + (state.liveSync.lastSync || "Niciodată");
+
+      renderPlaylists();
+      renderWinners();
+      renderMusicRequests();
+      renderCriteria();
+      renderStats();
+      updateDeckUI();
+      resetLiveSyncTimer();
+    }
+
+    (async function init() {
+      await loadSavedState();
+      hydrateAllUI();
+    })();
+  </script>
+</body>
+</html>

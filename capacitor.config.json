@@ -1,0 +1,9 @@
+{
+  "appId": "ro.studioradio.gupi",
+  "appName": "Studio Radio Gupi",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true
+  }
+}
